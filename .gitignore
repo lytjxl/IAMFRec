@@ -1,4 +1,7 @@
 /data/
+/data_5core/
+/data_features/
+clip_cache/
 /logs/
 /results/
 /checkpoints/
