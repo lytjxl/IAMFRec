@@ -1,0 +1,12 @@
+/data/
+/logs/
+/results/
+/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.log
+__pycache__/
+*.py[cod]
+.venv/

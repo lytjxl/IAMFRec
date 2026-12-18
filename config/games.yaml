@@ -1,0 +1,72 @@
+data:
+  data_dir: ./data/Games_5core_clip
+  item_features: item_features.pt
+  user_sequences: user_sequences.pt
+  item_id_encoder: item_id_encoder.pkl
+  split_strategy: leave_one_out
+  train_all_prefixes: true
+model:
+  input_feature_dim: 512
+  feature_dim: 256
+  coupling_layers: 1
+  aligner_temperature: 0.07
+  num_attention_heads: 4
+  sequence_encoder_type: sasrec
+  sequence_encoder_layers: 2
+  position_encoding: sinusoidal
+  transformer_ff_dim: 1024
+  item_fusion_batch_size: 1024
+  use_image: true
+  use_text: true
+  use_category: true
+  use_collaborative_id: false
+  use_item_bias: true
+  use_short_interest: false
+  short_interest_len: 3
+  short_interest_gate_bias: 2.0
+  use_short_score: true
+  short_score_len: 5
+  short_score_alpha: 0.2
+  item_bias_init: none
+  item_bias_smoothing: 1.0
+  item_bias_init_scale: 0.3
+  id_gate_bias: 1.0
+  modality_dropout_rate: 0.0
+  dropout_rate: 0.2
+  similarity_metric: cosine
+  logit_scale: 20.0
+  max_seq_len: 200
+training:
+  seed: 2025
+  batch_size: 64
+  learning_rate: 0.0002
+  grad_accum_steps: 1
+  grad_clip_norm: 5.0
+  use_ema: false
+  ema_decay: 0.999
+  ema_start_epoch: 5
+  epochs: 150
+  weight_decay: 0.0001
+  loss_type: ce
+  num_negative_samples: 128
+  align_loss_weight: 0.0007
+  mask_seen_items: true
+  val_freq: 1
+  test_freq: 0
+  top_val_checkpoints: 3
+  model_checkpoint_freq: 10
+  reevaluate_top_val_checkpoints: false
+  early_stop_patience: 10
+  early_stop_metric: NDCG@20
+  early_stop_min_delta: 1.0e-05
+  num_workers: 4
+  pin_memory: true
+  metrics:
+    k_values:
+    - 3
+    - 5
+    - 10
+    - 20
+logging:
+  log_dir: ./logs
+  save_dir: ./results
